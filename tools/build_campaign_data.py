@@ -601,8 +601,12 @@ def build_campaign(campaign: Campaign, game_root: Path, registry: Registry) -> d
     chapter_of = {m: c.key for c in chapters for m in c.maps}
     for name, weapon, (where, position), later in upgrade_checks:
         classnames = campaign.weapons[weapon]
+        # The upgrade charges a weapon the player carries: with none of its
+        # item received there is nothing to charge and no check is sent.
+        base = PROGRESSIVE.get(weapon, (weapon, 1))[0]
         sources = [{"chapter": chapter_of[where], "map": where, "how": "upgrade",
-                    "position": rounded(position)}]
+                    "position": rounded(position),
+                    "gates": {"items": {campaign.display(base): 1}}}]
         sources += item_sources(campaign, chapters, maps, classnames, name, later)
         add(f"{campaign.key}|*|weapon_upgrade|{classnames[0]}", campaign.display(f"First {name}"),
             chapter_of[where], where,

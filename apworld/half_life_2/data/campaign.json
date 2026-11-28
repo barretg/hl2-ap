@@ -6219,7 +6219,12 @@
       7725,
       -1321,
       2209
-     ]
+     ],
+     "gates": {
+      "items": {
+       "Progressive Gravity Gun": 1
+      }
+     }
     },
     {
      "chapter": "d3_breen_01",

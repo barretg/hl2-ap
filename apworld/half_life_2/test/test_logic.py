@@ -93,6 +93,14 @@ class TestDefaults(HalfLife2TestBase):
             self.collect(self.get_item_by_name(GRAVITY_GUN))
         self.assertTrue(self.can_reach_location("First Super Gravity Gun"))
 
+    def test_super_gravity_gun_check_needs_a_gun(self) -> None:
+        # The field has nothing to charge at stage 0, so no check is sent.
+        everything_but(self, GRAVITY_GUN)
+        self.assertTrue(self.can_reach_region("d3_citadel_03"))
+        self.assertFalse(self.can_reach_location("First Super Gravity Gun"))
+        self.collect(self.get_item_by_name(GRAVITY_GUN))
+        self.assertTrue(self.can_reach_location("First Super Gravity Gun"))
+
     def test_gravity_gun_strict_from_ravenholm(self) -> None:
         everything_but(self, GRAVITY_GUN)
         self.assertTrue(self.can_reach_location("Black Mesa East: Complete"))
