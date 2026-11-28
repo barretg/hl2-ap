@@ -114,6 +114,10 @@ HL2 = Campaign(
         # neither it cannot (confirmed in play, 2026-10-06).
         "chopper killer": ["Airboat Gun", "RPG"],
         "explosives": ["Grenade", "RPG"],
+        # Anything that hits at range: Water Hazard's explosive barrels drop a
+        # beam through a gate (2026-11-01).
+        "projectile": ["Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun",
+                       "Crossbow", "Grenade", "RPG", "Airboat Gun"],
         # Rockets do not pass d3_c17_10a's shield gate (2026-10-15).
         "ranged": ["Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun", "Crossbow"],
         # Sandtraps' battery is reached by blasting its way with the buggy's
@@ -128,7 +132,9 @@ HL2 = Campaign(
         # Played in the boat from the first map; the hunter-chopper in
         # d1_canals_13 is killed with the mounted gun, or the RPG under loose
         # logic (2026-10-06).
-        "d1_canals_06": {"entry": {"strict": ["firearm"],
+        # Some map (not yet pinned down) has explosive barrels to shoot to
+        # bring a beam down through a gate, at any difficulty (2026-11-01).
+        "d1_canals_06": {"entry": {"strict": ["firearm"], "any": ["projectile"],
                                    "items": {"Water Hazard Boat Keys": 1}},
                          "maps": {"d1_canals_13": {"strict": ["airboat gun"],
                                                    "any": ["chopper killer"]}}},
@@ -157,7 +163,9 @@ HL2 = Campaign(
                                  # Bugbait" check on (2026-10-11).
                                  "d2_coast_12": {"items": {"Bugbait": 1}}}},
         "d2_prison_02": {"entry": {"strict": ["heavy"]}},
-        "d2_prison_06": {"entry": {"strict": ["heavy"]}},
+        # Part 1 takes a Grenade to get past, at any difficulty (2026-11-01).
+        "d2_prison_06": {"entry": {"strict": ["heavy"]},
+                         "maps": {"d2_prison_07": {"items": {"Grenade": 1}}}},
         # d3_c17_04's metal panel over the hopper pit is frozen until the
         # gravity gun grabs it (spawnflags 72); the map's only check is
         # reaching it (2026-10-08).
@@ -200,5 +208,7 @@ HL2 = Campaign(
         # turrets, its RPG and Shotgun pickups included; the RPG does not do
         # (confirmed in play, 2026-10-15).
         "d3_c17_10b": {"items": {"Grenade": 1}},
+        # Everything in Entanglement's first map past arriving (2026-11-01).
+        "d2_prison_06": {"items": {"Grenade": 1}},
     },
 )

@@ -203,6 +203,9 @@
     "strict": [
      "firearm"
     ],
+    "any": [
+     "projectile"
+    ],
     "items": {
      "Water Hazard Boat Keys": 1
     }
@@ -647,6 +650,13 @@
     "strict": [
      "heavy"
     ]
+   },
+   "map_gates": {
+    "d2_prison_07": {
+     "items": {
+      "Grenade": 1
+     }
+    }
    }
   },
   {
@@ -967,6 +977,17 @@
   "explosives": [
    "Grenade",
    "RPG"
+  ],
+  "projectile": [
+   "Pistol",
+   ".357 Magnum",
+   "SMG",
+   "Pulse Rifle",
+   "Shotgun",
+   "Crossbow",
+   "Grenade",
+   "RPG",
+   "Airboat Gun"
   ],
   "ranged": [
    "Pistol",
@@ -1697,7 +1718,7 @@
   {
    "id": 8820058,
    "name": "Water Hazard Grenade",
-   "classification": "useful",
+   "classification": "progression",
    "group": "chapter_weapon",
    "campaign": "hl2",
    "chapter": "d1_canals_06",
@@ -2345,7 +2366,7 @@
   {
    "id": 8820088,
    "name": "Entanglement Grenade",
-   "classification": "useful",
+   "classification": "progression",
    "group": "chapter_weapon",
    "campaign": "hl2",
    "chapter": "d2_prison_06",
@@ -5639,7 +5660,12 @@
       1340,
       -2016,
       -232
-     ]
+     ],
+     "gates": {
+      "items": {
+       "Grenade": 1
+      }
+     }
     },
     {
      "chapter": "d3_c17_02",
@@ -5734,7 +5760,12 @@
       -2773,
       -236
      ],
-     "spawner": "template_combine_room2_ambush2,ForceSpawn"
+     "spawner": "template_combine_room2_ambush2,ForceSpawn",
+     "gates": {
+      "items": {
+       "Grenade": 1
+      }
+     }
     },
     {
      "chapter": "d3_c17_02",
@@ -5831,7 +5862,12 @@
       -2827,
       -235
      ],
-     "spawner": "template_combine_room2_ambush,ForceSpawn"
+     "spawner": "template_combine_room2_ambush,ForceSpawn",
+     "gates": {
+      "items": {
+       "Grenade": 1
+      }
+     }
     },
     {
      "chapter": "d3_c17_02",
@@ -6012,7 +6048,12 @@
       1298,
       -2034,
       -234
-     ]
+     ],
+     "gates": {
+      "items": {
+       "Grenade": 1
+      }
+     }
     },
     {
      "chapter": "d3_c17_02",

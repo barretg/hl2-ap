@@ -171,6 +171,22 @@ class TestLoose(HalfLife2TestBase):
                        "Crossbow")
         self.assertTrue(self.can_reach_region("d3_c17_02"))
 
+    def test_water_hazard_barrels_need_range(self) -> None:
+        ranged = ["Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun", "Crossbow",
+                  "Grenade", "RPG", "Airboat Gun"]
+        everything_but(self, *ranged)
+        self.assertFalse(self.can_reach_region("d1_canals_06"))
+        self.collect_by_name("Grenade")
+        self.assertTrue(self.can_reach_region("d1_canals_06"))
+
+    def test_entanglement_needs_grenade(self) -> None:
+        everything_but(self, "Grenade")
+        self.assertTrue(self.can_reach_region("d2_prison_06"))
+        self.assertTrue(self.can_reach_location("Entanglement: Part 1 Reached"))
+        self.assertFalse(self.can_reach_region("d2_prison_07"))
+        self.collect_by_name("Grenade")
+        self.assertTrue(self.can_reach_region("d2_prison_07"))
+
     def test_nexus_needs_ranged(self) -> None:
         everything_but(self, "Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun",
                        "Crossbow", "Grenade", "RPG", GRAVITY_GUN)
@@ -437,3 +453,51 @@ class TestAuxPowerAllStarting(HalfLife2TestBase):
 
     def test_none_in_pool(self) -> None:
         self.assertNotIn(AUX_POWER, {i.name for i in self.multiworld.itempool})
+
+
+class TestTrackerRegen(HalfLife2TestBase):
+    """Universal Tracker regenerates from slot data, with another YAML or
+    none: the seed's options must win over the tracker's own."""
+    options = {"logic_difficulty": "loose", "shuffle_hev_suit": True,
+               "melee_throw": True, "weapons_per_level": True}
+
+    def regen(self):
+        from argparse import Namespace
+
+        from BaseClasses import MultiWorld
+        from worlds.AutoWorld import AutoWorldRegister, call_all
+
+        world_type = AutoWorldRegister.world_types[self.game]
+        multiworld = MultiWorld(1)
+        multiworld.game[1] = self.game
+        multiworld.player_name = {1: "Tester"}
+        multiworld.set_seed(None)
+        args = Namespace()
+        for name, option in world_type.options_dataclass.type_hints.items():
+            setattr(args, name, {1: option.from_any(option.default)})
+        multiworld.set_options(args)
+        multiworld.state = CollectionState(multiworld)
+        multiworld.re_gen_passthrough = {self.game: self.world.fill_slot_data()}
+        for step in ("generate_early", "create_regions", "create_items", "set_rules"):
+            call_all(multiworld, step)
+        return multiworld.worlds[1]
+
+    def test_seed_options_win(self) -> None:
+        tracker = self.regen()
+        self.assertEqual(tracker.options.logic_difficulty.current_key, "loose")
+        self.assertTrue(tracker.options.shuffle_hev_suit)
+        self.assertTrue(tracker.options.melee_throw)
+        self.assertTrue(tracker.options.weapons_per_level)
+        self.assertEqual(tracker.starting_chapter, self.world.starting_chapter)
+        def real(pool) -> list[str]:
+            return sorted(i.name for i in pool if i.name not in filler_items + trap_items)
+
+        self.assertEqual(real(tracker.multiworld.itempool), real(self.multiworld.itempool))
+        # Loose: Ravenholm's firepower is not asked for.
+        state = CollectionState(tracker.multiworld)
+        for item in tracker.multiworld.itempool:
+            if item.name not in ("Shotgun", ".357 Magnum", "Pulse Rifle", "Crossbow") \
+                    and not item.name.endswith((" Shotgun", " .357 Magnum", " Pulse Rifle",
+                                                " Crossbow")):
+                state.collect(item, True)
+        self.assertTrue(state.can_reach_region("d1_town_01", 1))

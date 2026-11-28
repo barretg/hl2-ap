@@ -86,6 +86,21 @@ def build(ctx) -> list[Scenario]:
             gate (around x 3500, the shield wall fed by an energy ball) to the
             suit chargers beyond it and on into d3_citadel_04?
         """, counts={GUN: 2}),
+        claim("Water Hazard's explosive barrels need a ranged weapon", "d1_canals_06", """
+            With no firearm, Grenade, RPG or Airboat Gun, can you get through
+            the gate the explosive barrels bring a beam down on? Whatever the
+            result, name the map (Part number) the barrels are in.
+        """, take=["Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun", "Crossbow",
+                   "Grenade", "RPG", "Airboat Gun"]),
+        claim("Entanglement's Part 1 needs a Grenade", "d2_prison_06", """
+            Without the Grenade, can you get through d2_prison_06 (Part 1),
+            reach its chargers and go on to d2_prison_07?
+        """, take=["Grenade"]),
+        optional("Our Benefactors' soldiers with stage 3 and no ranged weapon", "d3_citadel_04", """
+            With gravity gun stage 3 and no firearm, can you get through
+            d3_citadel_04 and d3_citadel_05 past the soldiers to Dark Energy?
+        """, take=["Pistol", ".357 Magnum", "SMG", "Pulse Rifle", "Shotgun", "Crossbow"],
+                 counts={GUN: 3}),
     ]
 
 

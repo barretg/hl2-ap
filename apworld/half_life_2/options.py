@@ -42,7 +42,8 @@ class LogicDifficulty(Choice):
     What a chapter cannot be crossed without still applies at any difficulty:
     the boat keys, the gravity gun where the level needs it, the RPG where a
     gunship or strider bars the way, a Grenade or the RPG to flip Highway 17's
-    buggy, and the Airboat Gun or the RPG for the hunter-chopper.
+    buggy, the Airboat Gun or the RPG for the hunter-chopper, a ranged weapon
+    for Water Hazard's explosive barrels, and a Grenade for Entanglement.
     """
 
     display_name = "Logic Difficulty"

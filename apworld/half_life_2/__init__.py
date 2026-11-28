@@ -167,6 +167,20 @@ class HalfLife2World(World):
         generate again with it."""
         return slot_data
 
+    def restore_options(self, slot_data: dict[str, Any]) -> None:
+        """Universal Tracker may run with another YAML or none: every option
+        the slot data carries is the seed's, logic difficulty and the item
+        shuffles included."""
+        for name in type(self.options).type_hints:
+            if name in slot_data:
+                option = getattr(self.options, name)
+                setattr(self.options, name, type(option).from_any(slot_data[name]))
+        # Older seeds' slot data lacks these: keys per chapter, weapons whole.
+        if "vehicle_keys_per_level" not in slot_data:
+            self.options.vehicle_keys_per_level.value = 1
+        if "weapons_per_level" not in slot_data:
+            self.options.weapons_per_level.value = 0
+
     @property
     def included_chapters(self) -> list[dict[str, Any]]:
         """Every chapter this seed contains, finales included."""
@@ -174,6 +188,8 @@ class HalfLife2World(World):
 
     def generate_early(self) -> None:
         passthrough = self.tracker_passthrough
+        if passthrough:
+            self.restore_options(passthrough)
 
         self.campaigns = [HALF_LIFE_2]
         if passthrough:
@@ -193,11 +209,6 @@ class HalfLife2World(World):
                 c["key"] for c in CHAPTERS if campaign_of(c) not in self.campaigns
             }
             self.excluded_triggers = set(passthrough.get("excluded_triggers", ()))
-            # They name the seed's items. Older seeds' keys were per chapter.
-            self.options.vehicle_keys_per_level.value = int(
-                passthrough.get("vehicle_keys_per_level", True))
-            self.options.weapons_per_level.value = int(
-                passthrough.get("weapons_per_level", False))
 
         included = {c["key"] for c in self.included_chapters}
         included_maps = {m for c in self.included_chapters for m in c["maps"]}
