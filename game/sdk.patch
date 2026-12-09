@@ -529,7 +529,7 @@ index 7e49b7f4..f5f38461 100644
  		return true;
  
 diff --git a/src/game/server/player.cpp b/src/game/server/player.cpp
-index 0538f90a..35b5fef6 100644
+index 0538f90a..eb7d1ab5 100644
 --- a/src/game/server/player.cpp
 +++ b/src/game/server/player.cpp
 @@ -97,6 +97,8 @@ ConVar sv_bonus_challenge( "sv_bonus_challenge", "0", FCVAR_REPLICATED, "Set to
@@ -562,7 +562,7 @@ index 0538f90a..35b5fef6 100644
  {
  	CSound *pSound;
  
-+	ap::PlayerKilled(); // hl2ap
++	ap::PlayerKilled( this, info ); // hl2ap
 +
  	if ( Hints() )
  	{

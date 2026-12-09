@@ -25,6 +25,7 @@
 
 #include "ap_bridge.h"
 #include "ap_checkdata.h"
+#include "ap_death.h"
 #include "ap_main.h"
 #include "ap_melee.h"
 #include "ap_state.h"
@@ -1270,7 +1271,9 @@ bool BlockChangeLevel(const char* next_map) {
     return false;
 }
 
-void PlayerKilled() { ReportDeath("death"); }
+void PlayerKilled(CBasePlayer* player, const CTakeDamageInfo& info) {
+    ReportDeath(DeathCause(player, info));
+}
 
 void ReloadFired() {
     CBasePlayer* player = Player();

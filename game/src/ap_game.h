@@ -97,7 +97,7 @@ bool BlockChangeLevel(const char* next_map);
 void AdjustPlayerDamage(CBasePlayer* player, CTakeDamageInfo& info);
 
 // player.cpp Event_Killed, CRevertSaved::InputReload.
-void PlayerKilled();
+void PlayerKilled(CBasePlayer* player, const CTakeDamageInfo& info);
 void ReloadFired();
 
 // EnvMessage.cpp CCredits::RollOutroCredits: the finale's end.

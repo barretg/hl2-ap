@@ -15,7 +15,20 @@ def build(ctx) -> list[Scenario]:
             map="d1_canals_01", snapshot={"death_link": True, "death_link_amnesty": 0},
             steps="""
                 Type kill in the console. The harness should show DEATH | Freeman |
-                death -> sent, then [aptest] DeathLink sent.
+                their own hand -> sent, then [aptest] DeathLink sent.
+                !pass or !fail <what happened>.
+            """,
+        ),
+        Scenario(
+            title="A death names its cause",
+            map="d1_canals_01", snapshot={"death_link": True, "death_link_amnesty": 0},
+            steps="""
+                Die a few different ways, letting the game reload in between, and read
+                the cause on each DEATH line. With sv_cheats 1:
+                ent_create npc_headcrab gives "a headcrab"; ent_create npc_combine_s
+                additionalequipment weapon_smg1 gives "a Combine soldier"; noclip up
+                and drop for "a long fall"; give weapon_frag and drop one at your feet
+                for "their own grenade".
                 !pass or !fail <what happened>.
             """,
         ),
