@@ -123,6 +123,18 @@ class MeleeThrow(Toggle):
     display_name = "Add Melee Throw"
 
 
+class BugbaitSummon(Toggle):
+    """Let bugbait summon friendly antlions on any map.
+
+    Once you have the Bugbait, its secondary fire calls up to four antlions
+    out of the ground. They follow you and fight your enemies, and leave your
+    allies alone. Adds no item, and is never expected by logic. When off,
+    squeezing bugbait does only what it does in Half-Life 2.
+    """
+
+    display_name = "Bugbait Summons Antlions"
+
+
 class VehicleKeysPerLevel(Toggle):
     """Split the vehicle keys by chapter.
 
@@ -241,6 +253,7 @@ class HalfLife2Options(PerGameCommonOptions):
     randomize_aux_power: RandomizeAuxPower
     starting_aux_power: StartingAuxPower
     melee_throw: MeleeThrow
+    bugbait_summon: BugbaitSummon
     vehicle_keys_per_level: VehicleKeysPerLevel
     weapons_per_level: WeaponsPerLevel
     trap_percentage: TrapPercentage

@@ -934,6 +934,11 @@ TrapDrop TrapDropTouched(CBaseEntity* weapon) {
     return TrapDrop::kTaken;
 }
 
+bool FindSpawnSpot(CBasePlayer* player, const Vector& mins, const Vector& maxs, float min_r,
+                   float max_r, float separation, std::vector<Vector>& placed, Vector& spot) {
+    return Place(player, Hull{mins, maxs}, min_r, max_r, separation, true, placed, spot);
+}
+
 void AdjustPlayerDamage(CBasePlayer* player, CTakeDamageInfo& info) {
     CBaseEntity* inflictor = info.GetInflictor();
     CBaseEntity* attacker = info.GetAttacker();

@@ -157,6 +157,12 @@ class TestSnapshot(ClientTest):
         self.assertEqual(fields["vehicle_keys_per_level"], "0")
         self.assertEqual(fields["weapons_per_level"], "1")
 
+    def test_bugbait_summon(self) -> None:
+        # Slot data without it: an older seed, so no summoning.
+        self.assertEqual(self.snapshot()["bugbait_summon"], "0")
+        self.ctx.apply_slot_data({**SLOT_DATA, "bugbait_summon": True})
+        self.assertEqual(self.snapshot()["bugbait_summon"], "1")
+
     def test_absent_per_level_weapons(self) -> None:
         """An older seed's data package lacks some per-level weapon items."""
         self.ctx.apply_slot_data({**SLOT_DATA, "weapons_per_level": True})

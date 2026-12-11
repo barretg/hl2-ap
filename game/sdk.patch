@@ -119,19 +119,20 @@ index 21a6f9de..9d2ee1a3 100644
  	
  	int iCompare;
 diff --git a/src/game/server/basecombatcharacter.cpp b/src/game/server/basecombatcharacter.cpp
-index 9f6a8674..fad8e549 100644
+index 9f6a8674..632cebf6 100644
 --- a/src/game/server/basecombatcharacter.cpp
 +++ b/src/game/server/basecombatcharacter.cpp
-@@ -54,6 +54,8 @@
+@@ -54,6 +54,9 @@
  	#include "portal_shareddefs.h"
  #endif
  
++#include "ap_antlions.h" // hl2ap
 +#include "ap_game.h" // hl2ap
 +
  // memdbgon must be the last include file in a .cpp file!!!
  #include "tier0/memdbgon.h"
  
-@@ -1640,13 +1642,15 @@ void CBaseCombatCharacter::Event_Killed( const CTakeDamageInfo &info )
+@@ -1640,13 +1643,15 @@ void CBaseCombatCharacter::Event_Killed( const CTakeDamageInfo &info )
  			bRagdollCreated = Dissolve( NULL, gpGlobals->curtime, false, nDissolveType );
  
  			// Also dissolve any weapons we dropped
@@ -149,6 +150,16 @@ index 9f6a8674..fad8e549 100644
  		{
  			if ( pDroppedWeapon )
  			{
+@@ -2744,6 +2749,9 @@ Relationship_t *CBaseCombatCharacter::FindEntityRelationship( CBaseEntity *pTarg
+ 
+ Disposition_t CBaseCombatCharacter::IRelationType ( CBaseEntity *pTarget )
+ {
++	// hl2ap: Bugbait Summon's antlions and the player's allies.
++	if ( ap::AntlionTruce( this, pTarget ) )
++		return D_NU;
+ 	if ( pTarget )
+ 		return FindEntityRelationship( pTarget )->disposition;
+ 	return D_NU;
 diff --git a/src/game/server/client.cpp b/src/game/server/client.cpp
 index 357f0f22..fc871ab2 100644
 --- a/src/game/server/client.cpp
@@ -342,6 +353,28 @@ index e7e5c6fc..bd6e3e23 100644
  
  			if ( CanBecomeLiveTorso() )
  			{
+diff --git a/src/game/server/hl2/npc_antlion.cpp b/src/game/server/hl2/npc_antlion.cpp
+index 8cb7f789..6144c85f 100644
+--- a/src/game/server/hl2/npc_antlion.cpp
++++ b/src/game/server/hl2/npc_antlion.cpp
+@@ -30,6 +30,7 @@
+ #include "props.h"
+ #include "particle_parse.h"
+ #include "ai_tacticalservices.h"
++#include "ap_antlions.h" // hl2ap
+ 
+ #ifdef HL2_EPISODIC
+ #include "grenade_spit.h"
+@@ -3813,7 +3814,8 @@ bool CNPC_Antlion::IsLightDamage( const CTakeDamageInfo &info )
+ //-----------------------------------------------------------------------------
+ bool CNPC_Antlion::IsAllied( void )
+ {
+-	return ( GlobalEntity_GetState( "antlion_allied" ) == GLOBAL_ON );
++	// hl2ap: Bugbait Summon's are friendly on every map.
++	return ap::IsSummonedAntlion( this ) || ( GlobalEntity_GetState( "antlion_allied" ) == GLOBAL_ON );
+ }
+ 
+ //-----------------------------------------------------------------------------
 diff --git a/src/game/server/hl2/npc_combine.cpp b/src/game/server/hl2/npc_combine.cpp
 index 09cae88a..cc4dd0b6 100644
 --- a/src/game/server/hl2/npc_combine.cpp
@@ -426,6 +459,26 @@ index 80eb1368..079f7580 100644
  	{
  		// If we're holding down an attack button, update our state
  		if ( IsOverturned() == false )
+diff --git a/src/game/server/hl2/weapon_bugbait.cpp b/src/game/server/hl2/weapon_bugbait.cpp
+index 38c02239..d187423a 100644
+--- a/src/game/server/hl2/weapon_bugbait.cpp
++++ b/src/game/server/hl2/weapon_bugbait.cpp
+@@ -13,6 +13,7 @@
+ #include "antlion_maker.h"
+ #include "grenade_bugbait.h"
+ #include "gamestats.h"
++#include "ap_antlions.h" // hl2ap
+ 
+ // memdbgon must be the last include file in a .cpp file!!!
+ #include "tier0/memdbgon.h"
+@@ -247,6 +248,7 @@ void CWeaponBugBait::SecondaryAttack( void )
+ 	{
+ 		g_AntlionMakerManager.BroadcastFollowGoal( GetOwner() );
+ 	}
++	ap::BugbaitSqueezed( GetOwner() ); // hl2ap: Bugbait Summon
+ 
+ 	SendWeaponAnim( ACT_VM_SECONDARYATTACK );
+ 	m_flNextSecondaryAttack = gpGlobals->curtime + SequenceDuration();
 diff --git a/src/game/server/hl2/weapon_crowbar.h b/src/game/server/hl2/weapon_crowbar.h
 index 1890ef6e..576d8bba 100644
 --- a/src/game/server/hl2/weapon_crowbar.h

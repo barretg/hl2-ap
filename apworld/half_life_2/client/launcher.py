@@ -58,6 +58,7 @@ GAME_OPTIONS = {
     "randomize_aux_power": False,
     "allow_aux_without_hev": False,
     "butterfingers_reissue": False,
+    "bugbait_summon": False,
     "vehicle_keys_per_level": True,
     "weapons_per_level": False,
 }

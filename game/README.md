@@ -116,6 +116,10 @@ plus our own per-campaign switching.
     - `server/hl2/hl2_player.cpp` `StartSprinting`, `FlashlightTurnOn`: aux
       power needs the HEV Suit item, the flashlight the Flashlight item.
     - `server/hl2/weapon_crowbar.h` `SecondaryAttack` -> Melee Throw.
+    - Bugbait Summon (`src/ap_antlions.cpp`): `server/hl2/weapon_bugbait.cpp`
+      `SecondaryAttack` summons, `server/hl2/npc_antlion.cpp` `IsAllied` makes
+      the summoned ones friendly, and `server/basecombatcharacter.cpp`
+      `IRelationType` keeps them and the player's allies at peace.
 
 `tools/sdk_patches.py` regenerates both patches from the SDK checkout
 (`--check` in CI terms); its `HOOK_FILES` list decides which patch a changed

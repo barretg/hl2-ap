@@ -50,6 +50,7 @@ from .items import (
 from .locations import location_name_groups, location_name_to_id
 from .options import (
     AllowAuxWithoutHev,
+    BugbaitSummon,
     ButterfingersReissue,
     Chargesanity,
     DeathLinkAmnesty,
@@ -108,7 +109,7 @@ class HalfLife2Web(WebWorld):
         OptionGroup("Items", [VehicleKeysPerLevel, WeaponsPerLevel]),
         OptionGroup("Equipment", [ShuffleHevSuit, AllowAuxWithoutHev, ShuffleFlashlight,
                                   RandomizeAuxPower, StartingAuxPower]),
-        OptionGroup("Gameplay", [MeleeThrow]),
+        OptionGroup("Gameplay", [MeleeThrow, BugbaitSummon]),
         OptionGroup("DeathLink", [DeathLink, DeathLinkAmnesty]),
         OptionGroup("Traps", [TrapPercentage, ButterfingersReissue]),
         OptionGroup("Experimental", [MegaBotSwarmTrapWeight]),
@@ -344,6 +345,7 @@ class HalfLife2World(World):
             "shuffle_hev_suit": bool(self.options.shuffle_hev_suit),
             "shuffle_flashlight": bool(self.options.shuffle_flashlight),
             "melee_throw": bool(self.options.melee_throw),
+            "bugbait_summon": bool(self.options.bugbait_summon),
             "vehicle_keys_per_level": bool(self.options.vehicle_keys_per_level),
             "weapons_per_level": bool(self.options.weapons_per_level),
             "butterfingers_reissue": bool(self.options.butterfingers_reissue),

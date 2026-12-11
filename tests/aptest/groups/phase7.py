@@ -6,4 +6,4 @@ from scenario import Group
 
 
 GROUP = Group("phase7", "Phase 7: Melee Throw, filler, traps, navigation, aux power",
-              lambda ctx: [], includes=("melee", "filler", "traps", "navigation", "aux_power"))
+              lambda ctx: [], includes=("melee", "bugbait", "filler", "traps", "navigation", "aux_power"))

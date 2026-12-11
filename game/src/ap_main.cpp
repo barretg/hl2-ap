@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 
+#include "ap_antlions.h"
 #include "ap_aptest.h"
 #include "ap_bridge.h"
 #include "ap_game.h"
@@ -321,6 +322,8 @@ public:
             // and rebuilding them under an NPC class already loaded breaks
             // every NPC's schedules).
             TrapsPrecache();
+            AntlionsPrecache();
+            AntlionsLevelStart();
             GameLevelStart();
         }
         g_started = true;

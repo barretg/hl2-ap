@@ -175,6 +175,7 @@ server.
 | `randomize_aux_power` | off | four Progressive Aux Power items; each lets the aux meter fill another quarter |
 | `starting_aux_power` | 0 | how many of those you start with |
 | `melee_throw` | off | adds Melee Throw: secondary fire throws the crowbar. Walk over it to pick it back up |
+| `bugbait_summon` | off | secondary fire with the Bugbait calls up to four friendly antlions out of the ground, on any map |
 | `trap_percentage` | 15 | share of your filler replaced by traps |
 | `butterfingers_reissue` | on | the suit hands back a weapon the Butterfingers Trap knocked away after half a minute |
 | `death_link_amnesty` | 4 | deaths forgiven before one goes out to the multiworld |

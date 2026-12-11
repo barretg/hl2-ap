@@ -28,9 +28,11 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 class CBaseEntity;
 class CBasePlayer;
+class Vector;
 
 namespace ap {
 
@@ -59,6 +61,11 @@ bool Withheld(const std::string& classname);
 // yet (never a check: walking back onto it is not finding the map's).
 enum class TrapDrop { kNotTrap, kTooSoon, kTaken };
 TrapDrop TrapDropTouched(CBaseEntity* weapon);
+
+// A spot on the floor near the player where a body of these bounds fits, clear
+// of `placed` (which it joins): the traps' own search, for others that spawn.
+bool FindSpawnSpot(CBasePlayer* player, const Vector& mins, const Vector& maxs, float min_r,
+                   float max_r, float separation, std::vector<Vector>& placed, Vector& spot);
 
 // How long a trap waits after arriving, in game seconds.
 constexpr float kTrapDelaySeconds = 5.0f;

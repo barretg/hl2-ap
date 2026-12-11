@@ -389,6 +389,13 @@ class TestEverythingShuffled(HalfLife2TestBase):
             unlock_item_for_chapter[self.world.starting_chapter]})
 
 
+class TestBugbaitSummon(HalfLife2TestBase):
+    options = {"bugbait_summon": True}
+
+    def test_reaches_the_client(self) -> None:
+        self.assertIs(self.world.fill_slot_data()["bugbait_summon"], True)
+
+
 class TestNoChargers(HalfLife2TestBase):
     options = {"chargesanity": False}
 

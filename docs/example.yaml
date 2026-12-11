@@ -11,5 +11,6 @@ Half-Life 2:
   shuffle_hev_suit: false
   shuffle_flashlight: false
   melee_throw: true
+  bugbait_summon: false
   death_link: false
   death_link_amnesty: 4
