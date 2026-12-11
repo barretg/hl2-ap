@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "ae8de8a83654",
+ "data_version": "f2e2244e2644",
  "hub_map": "alpha_hub",
  "campaigns": [
   {
@@ -2830,6 +2830,54 @@
    "classnames": [
     "weapon_bugbait"
    ]
+  },
+  {
+   "id": 8820177,
+   "name": "Progressive SMG",
+   "classification": "progression",
+   "group": "progressive_weapon",
+   "campaign": "hl2",
+   "weapon": "SMG",
+   "classnames": [
+    "weapon_smg1"
+   ],
+   "count": 2
+  },
+  {
+   "id": 8820178,
+   "name": "Progressive Pulse Rifle",
+   "classification": "progression",
+   "group": "progressive_weapon",
+   "campaign": "hl2",
+   "weapon": "Pulse Rifle",
+   "classnames": [
+    "weapon_ar2"
+   ],
+   "count": 2
+  },
+  {
+   "id": 8820179,
+   "name": "Progressive Shotgun",
+   "classification": "progression",
+   "group": "progressive_weapon",
+   "campaign": "hl2",
+   "weapon": "Shotgun",
+   "classnames": [
+    "weapon_shotgun"
+   ],
+   "count": 2
+  },
+  {
+   "id": 8820180,
+   "name": "Progressive Crossbow",
+   "classification": "progression",
+   "group": "progressive_weapon",
+   "campaign": "hl2",
+   "weapon": "Crossbow",
+   "classnames": [
+    "weapon_crossbow"
+   ],
+   "count": 2
   },
   {
    "id": 8820030,

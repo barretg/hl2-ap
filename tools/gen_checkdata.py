@@ -49,7 +49,11 @@ HEADER = """\
 #     is 1 for a copy confirmed reachable in play that the maps cannot prove
 #   K|<classname>|<item name>        a pickup refused until the item arrives
 #   P|<item name>|<stages>|<classname>   a progressive item and its stage count
-#                                          (classname empty for a non-weapon)
+#                                          (classname empty for a non-weapon). Where
+#                                          the classname's K record names another
+#                                          item, this one replaces it when
+#                                          progressive_weapons is on: the first copy
+#                                          is the gun, the last its alt fire
 #   H|<chapter key>|<vehiclescript>|<item name>   the key a chapter's vehicle needs
 #   J|<vehiclescript>|<item name>    the one key every chapter's such vehicle needs
 #                                    when vehicle_keys_per_level is off

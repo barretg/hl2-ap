@@ -12,6 +12,7 @@
 #include "triggers.h"
 #include "eventqueue.h"
 #include "filesystem.h"
+#include "in_buttons.h"
 
 #include "ap_game.h"
 
@@ -147,15 +148,28 @@ bool PerLevelWeapon(const std::string& classname) {
     return State().OptionBool("weapons_per_level", false) && Data().PerChapter(classname);
 }
 
-bool ClassnameHeld(const std::string& classname) {
-    const std::string item = ItemOf(classname);
-    if (item.empty() || State().Ungated(classname)) {
+// Never asks for an item: not gated at all, or held from the start.
+bool AlwaysHeld(const std::string& classname) {
+    if (ItemOf(classname).empty() || State().Ungated(classname)) {
         return true;
     }
     for (const std::string& start : State().starting_weapons) {
         if (start == classname) {
             return true;
         }
+    }
+    return false;
+}
+
+// The item in place of a gun's own in this seed, or empty.
+std::string ProgressiveItem(const std::string& classname) {
+    return State().OptionBool("progressive_weapons", false) ? Data().ProgressiveWeapon(classname)
+                                                            : std::string();
+}
+
+bool ClassnameHeld(const std::string& classname) {
+    if (AlwaysHeld(classname)) {
+        return true;
     }
     if (PerLevelWeapon(classname)) {
         const std::string own = WeaponItemIn(classname, CurrentChapter());
@@ -164,7 +178,7 @@ bool ClassnameHeld(const std::string& classname) {
         }
         return own.empty() ? !Gating() : Holds(own);
     }
-    return Holds(item);
+    return Holds(WeaponItemIn(classname, CurrentChapter()));
 }
 
 // Chat when a weapon is refused: the item that would let it through here.
@@ -179,7 +193,7 @@ std::string Refusal(const std::string& classname, const std::string& left) {
         }
         return own + " not received yet; " + left;
     }
-    return ItemOf(classname) + " not received yet; " + left;
+    return WeaponItemIn(classname, CurrentChapter()) + " not received yet; " + left;
 }
 
 std::string LocationName(long id) {
@@ -931,7 +945,8 @@ bool HeldItem(const std::string& item) { return Holds(item); }
 
 std::string WeaponItemIn(const std::string& classname, const Chapter* chapter) {
     if (!PerLevelWeapon(classname)) {
-        return ItemOf(classname);
+        const std::string progressive = ProgressiveItem(classname);
+        return progressive.empty() ? ItemOf(classname) : progressive;
     }
     return chapter ? Data().ChapterWeapon(chapter->key, classname) : std::string();
 }
@@ -1371,6 +1386,32 @@ void BuggyGunPulled() {
 void MeleeThrowRefused() {
     if (State().OptionBool("melee_throw", false) && Debounced("melee_throw")) {
         Notify("Throwing the crowbar needs the Melee Throw item.");
+    }
+}
+
+void BlockAltFire(CBasePlayer* player) {
+    const int buttons = player->m_nButtons | player->m_afButtonPressed;
+    if ((buttons & IN_ATTACK2) == 0 || !Gating()) {
+        return;
+    }
+    // A vehicle's gun reads the same button.
+    if (player->IsInAVehicle() && !player->UsingStandardWeaponsInVehicle()) {
+        return;
+    }
+    CBaseCombatWeapon* weapon = player->GetActiveWeapon();
+    if (weapon == nullptr) {
+        return;
+    }
+    const std::string classname = weapon->GetClassname();
+    const std::string item = ProgressiveItem(classname);
+    if (item.empty() || AlwaysHeld(classname) || State().Count(item) >= Data().Stages(item)) {
+        return;
+    }
+
+    player->m_nButtons &= ~IN_ATTACK2;
+    player->m_afButtonPressed &= ~IN_ATTACK2;
+    if (Debounced("alt_fire:" + classname)) {
+        Notify("Alt fire needs another " + item + ".");
     }
 }
 

@@ -60,6 +60,9 @@ int main(int argc, char** argv) {
         std::printf("%s\n", data.VehicleKeyItem(a).c_str());
     } else if (query == "chapter_weapon") {
         std::printf("%d|%s\n", data.PerChapter(b) ? 1 : 0, data.ChapterWeapon(a, b).c_str());
+    } else if (query == "progressive_weapon") {
+        const std::string item = data.ProgressiveWeapon(a);
+        std::printf("%s|%d\n", item.c_str(), data.Stages(item));
     } else if (query == "kit") {
         std::printf("%d\n", data.IsKit(a, b) ? 1 : 0);
     } else if (query == "upgrade") {

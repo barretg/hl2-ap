@@ -40,6 +40,12 @@ chapter_weapon_item: dict[tuple[str, str], str] = {
 }
 per_level_weapons: frozenset[str] = frozenset(weapon for _, weapon in chapter_weapon_item)
 
+# `weapons_per_level: progressive`: weapon item -> the item in its place, its
+# first copy the gun and its second the alt fire.
+progressive_weapon_for: dict[str, str] = {
+    e["weapon"]: e["name"] for e in ITEMS if e.get("group") == "progressive_weapon"
+}
+
 # Without `vehicle_keys_per_level`: a chapter's key -> the vehicle's one key.
 universal_key_for: dict[str, str] = {
     e["name"]: u["name"]
@@ -55,7 +61,8 @@ unlock_item_for_chapter: dict[str, str] = {
 }
 
 item_name_groups: dict[str, set[str]] = {
-    "Weapons": set(weapon_items) | set(chapter_weapon_items),
+    "Weapons": (set(weapon_items) | set(chapter_weapon_items)
+                | set(progressive_weapon_for.values())),
     "Chapter Unlocks": set(unlock_item_for_chapter.values()),
     "Equipment": set(equipment_items),
     "Vehicle Keys": set(vehicle_key_items),
@@ -68,7 +75,8 @@ item_name_groups = {k: v for k, v in item_name_groups.items() if v}
 
 
 def copies(name: str) -> int:
-    """How many of an item a seed places (Progressive Gravity Gun has four)."""
+    """How many of an item a seed places (Progressive Gravity Gun has four,
+    Progressive SMG two)."""
     return item_table[name].get("count", 1)
 
 

@@ -108,6 +108,19 @@ def test_item_split_records(probe: Path) -> None:
                 [f"1|{item['name']}"]
 
 
+def test_progressive_weapon_records(probe: Path) -> None:
+    guns = {i["classnames"][0]: i["name"] for i in CAMPAIGN["items"]
+            if i["group"] == "progressive_weapon"}
+    assert set(guns) == {"weapon_smg1", "weapon_ar2", "weapon_shotgun", "weapon_crossbow"}
+    for classname, name in guns.items():
+        assert ask(probe, "progressive_weapon", classname) == [f"{name}|2"]
+        # The gun's own item still gates it in the other modes.
+        assert ask(probe, "gate", classname) != [name]
+    # No alt fire, not a gun, and the one weapon whose only item has stages.
+    for classname in ("weapon_pistol", "weapon_frag", "weapon_physcannon"):
+        assert ask(probe, "progressive_weapon", classname) == ["|0"]
+
+
 def test_cold_load_kits(probe: Path) -> None:
     # d1_canals_01's suit and crowbar spawn only on a direct load; a template
     # copy carries an `&NNNN` suffix.

@@ -147,17 +147,29 @@ class VehicleKeysPerLevel(Toggle):
     display_name = "Vehicle Keys Per Level"
 
 
-class WeaponsPerLevel(Toggle):
-    """Split the weapons by chapter.
+class WeaponsPerLevel(Choice):
+    """How the weapons are split into items.
 
-    When off, a weapon's item lets you hold it everywhere. When on, a weapon
-    is held only in chapters whose own item for it has arrived (Highway 17
-    SMG, Follow Freeman! RPG). Every chapter has an item for every weapon.
-    The Crowbar and the Progressive Gravity Gun stay one item. Needs
-    Chargesanity: without the chargers there are too few checks.
+    off: one item per weapon, which lets you hold it everywhere.
+    on: a weapon is held only in chapters whose own item for it has arrived
+    (Highway 17 SMG, Follow Freeman! RPG). Every chapter has an item for every
+    weapon. Needs Chargesanity: without the chargers there are too few checks.
+    progressive: as off, but each gun with an alt fire comes as two items. The
+    first Progressive SMG is the SMG without its grenade launcher, the second
+    adds it. The same goes for the Pulse Rifle's energy ball, the Shotgun's
+    double blast and the Crossbow's zoom. Logic never expects an alt fire.
+
+    The Crowbar and the Progressive Gravity Gun are the same in all three.
     """
 
     display_name = "Weapons Per Level"
+    option_off = 0
+    option_on = 1
+    option_progressive = 2
+    # It was a toggle.
+    alias_false = 0
+    alias_true = 1
+    default = 0
 
 
 class DeathLinkAmnesty(Range):

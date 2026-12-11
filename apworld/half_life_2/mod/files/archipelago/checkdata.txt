@@ -20,7 +20,11 @@
 #     is 1 for a copy confirmed reachable in play that the maps cannot prove
 #   K|<classname>|<item name>        a pickup refused until the item arrives
 #   P|<item name>|<stages>|<classname>   a progressive item and its stage count
-#                                          (classname empty for a non-weapon)
+#                                          (classname empty for a non-weapon). Where
+#                                          the classname's K record names another
+#                                          item, this one replaces it when
+#                                          progressive_weapons is on: the first copy
+#                                          is the gun, the last its alt fire
 #   H|<chapter key>|<vehiclescript>|<item name>   the key a chapter's vehicle needs
 #   J|<vehiclescript>|<item name>    the one key every chapter's such vehicle needs
 #                                    when vehicle_keys_per_level is off
@@ -32,7 +36,7 @@
 # A charger's position is its rounded origin. The game matches the unit a
 # player used by nearest same-class entity within a radius, never by rounding.
 V|1
-D|ae8de8a83654
+D|f2e2244e2644
 B|alpha_hub
 N|hl2|hl2|Half-Life 2|d3_breen_01
 C|0|d1_trainstation_01|1|Point Insertion|d1_trainstation_01,d1_trainstation_02,d1_trainstation_03,d1_trainstation_04|0|hl2|forward_exit|d1_trainstation_04>d1_trainstation_05
@@ -480,4 +484,8 @@ W|d3_breen_01|weapon_crossbow|Dark Energy Crossbow
 W|d3_breen_01|weapon_frag|Dark Energy Grenade
 W|d3_breen_01|weapon_rpg|Dark Energy RPG
 W|d3_breen_01|weapon_bugbait|Dark Energy Bugbait
+P|Progressive SMG|2|weapon_smg1
+P|Progressive Pulse Rifle|2|weapon_ar2
+P|Progressive Shotgun|2|weapon_shotgun
+P|Progressive Crossbow|2|weapon_crossbow
 P|Progressive Aux Power|4|

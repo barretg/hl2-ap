@@ -42,6 +42,7 @@ from .items import (
     item_name_to_id,
     trap_items,
     per_level_weapons as per_level_weapon_names,
+    progressive_weapon_for,
     trap_weights,
     universal_key_for,
     unlock_item_for_chapter,
@@ -180,7 +181,10 @@ class HalfLife2World(World):
         if "vehicle_keys_per_level" not in slot_data:
             self.options.vehicle_keys_per_level.value = 1
         if "weapons_per_level" not in slot_data:
-            self.options.weapons_per_level.value = 0
+            self.options.weapons_per_level.value = WeaponsPerLevel.option_off
+        # Sent as two flags, the first of them older than progressive weapons.
+        if slot_data.get("progressive_weapons"):
+            self.options.weapons_per_level.value = WeaponsPerLevel.option_progressive
 
     @property
     def included_chapters(self) -> list[dict[str, Any]]:
@@ -197,8 +201,10 @@ class HalfLife2World(World):
             self.campaigns = list(passthrough.get("campaigns", self.campaigns))
 
         self.excluded_chapters = {c["key"] for c in CHAPTERS if campaign_of(c) not in self.campaigns}
-        if (self.options.weapons_per_level and not self.options.chargesanity
-                and not passthrough):
+        weapons = self.options.weapons_per_level.value
+        per_level_weapons = weapons == WeaponsPerLevel.option_on
+        progressive_weapons = weapons == WeaponsPerLevel.option_progressive
+        if per_level_weapons and not self.options.chargesanity and not passthrough:
             # Every chapter's item for every weapon outnumbers the checks
             # left without the chargers.
             raise OptionError(f"{self.player_name}: Weapons Per Level needs Chargesanity")
@@ -220,11 +226,11 @@ class HalfLife2World(World):
                 if name not in self.starting_items:
                     self.starting_items.append(name)
 
-        per_level_weapons = bool(self.options.weapons_per_level)
         per_level_keys = bool(self.options.vehicle_keys_per_level)
         pool = {name for name in weapon_items
                 if campaign_of(items_by_name[name]) in self.campaigns
-                and not (per_level_weapons and name in per_level_weapon_names)}
+                and not (per_level_weapons and name in per_level_weapon_names)
+                and not (progressive_weapons and name in progressive_weapon_for)}
         for name, option in OPTIONAL_ITEM_NAMES.items():
             if getattr(self.options, option):
                 pool.add(name)
@@ -239,6 +245,9 @@ class HalfLife2World(World):
             if group == "chapter" and entry["chapter"] in included:
                 pool.add(entry["name"])
             elif group == "chapter_weapon" and per_level_weapons and entry["chapter"] in included:
+                pool.add(entry["name"])
+            elif (group == "progressive_weapon" and progressive_weapons
+                  and campaign_of(entry) in self.campaigns):
                 pool.add(entry["name"])
             elif group == "vehicle_key" and entry.get("chapter") in included:
                 # A vehicle's one key is in the seed while any chapter it drives is.
@@ -347,7 +356,10 @@ class HalfLife2World(World):
             "melee_throw": bool(self.options.melee_throw),
             "bugbait_summon": bool(self.options.bugbait_summon),
             "vehicle_keys_per_level": bool(self.options.vehicle_keys_per_level),
-            "weapons_per_level": bool(self.options.weapons_per_level),
+            "weapons_per_level":
+                self.options.weapons_per_level.value == WeaponsPerLevel.option_on,
+            "progressive_weapons":
+                self.options.weapons_per_level.value == WeaponsPerLevel.option_progressive,
             "butterfingers_reissue": bool(self.options.butterfingers_reissue),
             "randomize_aux_power": bool(self.options.randomize_aux_power),
             "starting_aux_power": self.options.starting_aux_power.value,

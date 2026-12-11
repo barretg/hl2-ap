@@ -61,6 +61,7 @@ GAME_OPTIONS = {
     "bugbait_summon": False,
     "vehicle_keys_per_level": True,
     "weapons_per_level": False,
+    "progressive_weapons": False,
 }
 
 # Typed in the game, not here; printed on connect because they are easy to
@@ -511,7 +512,8 @@ class HalfLife2Context(SuperContext):
 
     @property
     def counts(self) -> dict[str, int]:
-        """Copies of the items that come in copies (the gravity gun stages)."""
+        """Copies of the items that come in copies (the gravity gun stages, a
+        gun and its alt fire)."""
         return {name: n for name, n in self.received_counts.items()
                 if any(e["name"] == name and "count" in e for e in self.campaign["items"])}
 

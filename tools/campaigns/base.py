@@ -70,6 +70,10 @@ class Campaign:
     # A weapon's item for one chapter under `weapons_per_level` (`{chapter}`
     # the chapter's display name, `{weapon}` the weapon item's).
     chapter_weapon_name: str = "{chapter} {weapon}"
+    # Guns whose secondary fire is a second copy of their own item under
+    # `weapons_per_level: progressive`, and that item's name pattern.
+    alt_fire_weapons: tuple[str, ...] = ()
+    progressive_weapon_name: str = "Progressive {weapon}"
     # Inputs whose game code spawns an item no entity names: `{input: classname}`
     # (a vortigaunt sent `ExtractBugbait` creates `weapon_bugbait`). The source
     # is placed at the entity receiving the input.

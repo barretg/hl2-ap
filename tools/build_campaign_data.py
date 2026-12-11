@@ -91,6 +91,9 @@ PROGRESSIVE: dict[str, tuple[str, int]] = {
     "Gravity Gun": ("Progressive Gravity Gun", 4),
 }
 
+# Copies of a gun's progressive item: the gun, then its alt fire.
+ALT_FIRE_STAGES = 2
+
 Vec3 = tuple[float, float, float]
 
 
@@ -665,6 +668,7 @@ def build_campaign(campaign: Campaign, game_root: Path, registry: Registry) -> d
     ]
     apply_logic(campaign, chapter_entries, items, locations)
     add_chapter_weapons(campaign, chapter_entries, items, locations, add_item)
+    add_progressive_weapons(campaign, items, add_item)
     return {
         "campaign": {
             "key": campaign.key, "name": campaign.name, "short": campaign.short,
@@ -822,6 +826,19 @@ def add_chapter_weapons(campaign: Campaign, chapters: list[dict], items: list[di
             add_item(campaign.chapter_weapon_name.format(chapter=chapter["name"], weapon=name),
                      classification, "chapter_weapon", chapter=chapter["key"], weapon=name,
                      classnames=weapon["classnames"])
+
+
+def add_progressive_weapons(campaign: Campaign, items: list[dict], add_item) -> None:
+    """The item that stands for a gun with a secondary fire under
+    `weapons_per_level: progressive`: one copy is the gun, two its alt fire."""
+    weapons = {i["name"]: i for i in items if i["group"] == "weapon"}
+    for weapon in campaign.alt_fire_weapons:
+        name = campaign.display(weapon)
+        if name not in weapons:
+            raise ScanError(f"alt_fire_weapons: no weapon item {weapon!r}")
+        add_item(campaign.progressive_weapon_name.format(weapon=name),
+                 weapons[name]["classification"], "progressive_weapon", weapon=name,
+                 classnames=weapons[name]["classnames"], count=ALT_FIRE_STAGES)
 
 
 def kit_names(data: MapData) -> list[str]:

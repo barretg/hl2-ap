@@ -174,6 +174,17 @@ class TestSnapshot(ClientTest):
         self.ctx.apply_slot_data(SLOT_DATA)
         self.assertEqual(self.snapshot()["absent"], "")
 
+    def test_progressive_weapons(self) -> None:
+        self.assertEqual(self.snapshot()["progressive_weapons"], "0")
+        self.ctx.apply_slot_data({**SLOT_DATA, "progressive_weapons": True})
+        self.ctx.on_package("ReceivedItems", {"index": 0, "items": [
+            item("Progressive SMG"), item("Progressive SMG"), item("Progressive Shotgun")]})
+        fields = self.snapshot()
+        self.assertEqual(fields["progressive_weapons"], "1")
+        self.assertEqual(fields["weapons_per_level"], "0")
+        self.assertEqual(set(fields["counts"].split(";")),
+                         {"Progressive SMG:2", "Progressive Shotgun:1"})
+
     def test_resync_rebuilds_rather_than_doubles(self) -> None:
         batch = {"index": 0, "items": [item("Progressive Gravity Gun")]}
         self.ctx.receive_items(batch)

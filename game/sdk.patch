@@ -213,7 +213,7 @@ index 37c42637..f08cfb82 100644
  	if ( !pActivator || !pActivator->IsPlayer() )
  		return;
 diff --git a/src/game/server/hl2/hl2_player.cpp b/src/game/server/hl2/hl2_player.cpp
-index e7583f5a..fb36aabd 100644
+index e7583f5a..30a7118b 100644
 --- a/src/game/server/hl2/hl2_player.cpp
 +++ b/src/game/server/hl2/hl2_player.cpp
 @@ -55,6 +55,8 @@
@@ -272,6 +272,14 @@ index e7583f5a..fb36aabd 100644
  	if( m_bFlashlightDisabled )
  		return;
  
+@@ -3588,6 +3600,7 @@ void CHL2_Player::PlayUseDenySound()
+ 
+ void CHL2_Player::ItemPostFrame()
+ {
++	ap::BlockAltFire( this ); // hl2ap: a progressive gun without its alt fire
+ 	BaseClass::ItemPostFrame();
+ 
+ 	if ( m_bPlayUseDenySound )
 diff --git a/src/game/server/hl2/item_healthkit.cpp b/src/game/server/hl2/item_healthkit.cpp
 index 9a56ee98..4839c077 100644
 --- a/src/game/server/hl2/item_healthkit.cpp

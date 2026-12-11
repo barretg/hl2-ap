@@ -40,6 +40,9 @@ HL2 = Campaign(
         "RPG": ["weapon_rpg"],
         "Bugbait": ["weapon_bugbait"],
     },
+    # The pistol, the magnum and (in single player) the RPG have no secondary
+    # fire. The Grenade and the Bugbait have one but are not guns.
+    alt_fire_weapons=("SMG", "Pulse Rifle", "Shotgun", "Crossbow"),
     # The confiscation field in d3_citadel_03.
     upgrades={"Super Gravity Gun": ("Gravity Gun", "trigger_weapon_dissolve",
                                     "OnChargingPhyscannon")},

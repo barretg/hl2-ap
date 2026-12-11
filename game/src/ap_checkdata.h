@@ -104,6 +104,9 @@ public:
     bool PerChapter(const std::string& classname) const;
     std::string ChapterWeapon(const std::string& chapter_key,
                               const std::string& classname) const;
+    // Under `progressive_weapons`: the item in place of a gun's own, whose
+    // last stage is its alt fire. Empty for a weapon that keeps its item.
+    std::string ProgressiveWeapon(const std::string& classname) const;
     // Maps that enable a vehicle upgrade (the Airboat Gun).
     const std::vector<std::string>* UpgradeMaps(const std::string& item) const;
     // Whether an entity of this targetname on this map is a cold-load kit
@@ -120,6 +123,8 @@ private:
     std::vector<Source> sources_;
     std::map<std::string, std::string> gates_;
     std::map<std::string, int> stages_;
+    // classname -> the item with stages that names it.
+    std::map<std::string, std::string> staged_;
     std::map<std::string, VehicleKey> keys_;
     std::map<std::string, std::string> vehicle_keys_;
     // classname -> chapter key -> item.

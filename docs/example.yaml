@@ -7,7 +7,7 @@ Half-Life 2:
   logic_difficulty: strict
   chargesanity: true
   vehicle_keys_per_level: false
-  weapons_per_level: false
+  weapons_per_level: off  # off, on or progressive
   shuffle_hev_suit: false
   shuffle_flashlight: false
   melee_throw: true

@@ -51,7 +51,8 @@ bool PartOpen(const Chapter& chapter, int part);
 std::vector<std::pair<std::string, std::string>> WarpPoints();
 bool HeldItem(const std::string& item);
 // The item a gated weapon needs in a chapter (null: the hub): its own, or
-// that chapter's under `weapons_per_level`, empty when the chapter has none.
+// that chapter's under `weapons_per_level`, empty when the chapter has none,
+// or the gun's progressive item under `progressive_weapons`.
 std::string WeaponItemIn(const std::string& classname, const Chapter* chapter);
 // The item a chapter's vehicle key record asks for under this seed's
 // `vehicle_keys_per_level` (absent: per chapter, as older seeds were).
@@ -120,6 +121,11 @@ void BuggyGunPulled();
 // ap_melee.cpp. Crowbar alt-fire without the Melee Throw item: a notice when
 // the seed has Melee Throw in its pool.
 void MeleeThrowRefused();
+
+// hl2/hl2_player.cpp ItemPostFrame, before the weapon reads the buttons. Under
+// `progressive_weapons` a gun whose second item has not arrived never sees
+// secondary fire.
+void BlockAltFire(CBasePlayer* player);
 
 // hl2/weapon_physcannon.cpp. Stages held of Progressive Gravity Gun (4 when
 // not gating): 1 holds and drops, 2 punts, 3 lets the Citadel supercharge it

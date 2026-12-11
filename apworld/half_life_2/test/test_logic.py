@@ -5,6 +5,7 @@ from Options import OptionError
 
 from ..data import AUX_POWER, CHAPTERS_BY_KEY
 from ..items import filler_items, trap_items, unlock_item_for_chapter
+from ..options import WeaponsPerLevel
 from ..rules import gate_rule
 from . import HalfLife2TestBase
 
@@ -359,6 +360,50 @@ class TestWeaponsPerLevelLoose(HalfLife2TestBase):
         self.assertTrue(self.can_reach_region("d1_canals_13"))
 
 
+class TestProgressiveWeapons(HalfLife2TestBase):
+    options = {"weapons_per_level": "progressive"}
+    GUNS = ("SMG", "Pulse Rifle", "Shotgun", "Crossbow")
+
+    def test_pool(self) -> None:
+        names = [i.name for i in self.multiworld.itempool]
+        for gun in self.GUNS:
+            self.assertEqual(names.count(f"Progressive {gun}"), 2)
+            self.assertNotIn(gun, names)
+        for weapon in ("Pistol", ".357 Magnum", "Grenade", "RPG", "Bugbait"):
+            self.assertEqual(names.count(weapon), 1)
+
+    def test_first_copy_is_the_gun(self) -> None:
+        everything_but(self, ".357 Magnum", *(f"Progressive {gun}" for gun in self.GUNS))
+        self.assertFalse(self.can_reach_region("d1_town_01"))
+        self.collect(self.get_items_by_name("Progressive Shotgun")[0])
+        self.assertTrue(self.can_reach_region("d1_town_01"))
+
+    def test_slot_data(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        self.assertIs(slot_data["progressive_weapons"], True)
+        self.assertIs(slot_data["weapons_per_level"], False)
+
+
+class TestProgressiveWeaponsNoChargers(HalfLife2TestBase):
+    """The fewest checks: the extra copies still fit."""
+    options = {"weapons_per_level": "progressive", "chargesanity": False,
+               "vehicle_keys_per_level": True, "shuffle_hev_suit": True,
+               "shuffle_flashlight": True, "melee_throw": True, "randomize_aux_power": True}
+
+    def test_pool_matches_locations(self) -> None:
+        unfilled = [l for l in self.multiworld.get_locations(self.player) if l.item is None]
+        pool = [i for i in self.multiworld.itempool if i.player == self.player]
+        self.assertEqual(len(unfilled), len(pool))
+
+
+class TestWeaponsPerLevelWasAToggle(HalfLife2TestBase):
+    """YAMLs and slot data from when it was one."""
+
+    def test_old_values(self) -> None:
+        for old, mode in ((False, "off"), (True, "on"), ("false", "off"), ("true", "on")):
+            self.assertEqual(WeaponsPerLevel.from_any(old).current_key, mode)
+
+
 class TestEverythingPerLevel(HalfLife2TestBase):
     """The biggest pool."""
     options = {"weapons_per_level": True, "vehicle_keys_per_level": True,
@@ -516,3 +561,14 @@ class TestTrackerRegen(HalfLife2TestBase):
                                                 " Crossbow")):
                 state.collect(item, True)
         self.assertTrue(state.can_reach_region("d1_town_01", 1))
+
+
+class TestTrackerRegenProgressive(TestTrackerRegen):
+    options = {"weapons_per_level": "progressive"}
+
+    def test_seed_options_win(self) -> None:
+        tracker = self.regen()
+        self.assertEqual(tracker.options.weapons_per_level.current_key, "progressive")
+        names = [i.name for i in tracker.multiworld.itempool]
+        self.assertEqual(names.count("Progressive SMG"), 2)
+        self.assertNotIn("SMG", names)
