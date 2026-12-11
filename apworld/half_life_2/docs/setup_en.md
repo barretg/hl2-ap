@@ -6,7 +6,8 @@
 - **Archipelago** 0.6.7 or newer.
 - The **Half-Life 2 apworld**, `half_life_2.apworld`, in
   `<Archipelago>/custom_worlds/`.
-- On Linux, **Proton** for the mod's Steam entry (see below).
+- On Linux, **Proton**, with **Half-Life 2 and the mod's Steam entry both set to
+  the same Proton version** (see Installing).
 
 The mod installs as a Steam sourcemod, `hl2ap`. Your own Half-Life 2 is never
 modified: the mod reads every map, model and sound from it. Removing the mod is
@@ -19,10 +20,16 @@ one command, the client's `/uninstall`.
 3. Type `/install` in the client. It finds Steam's `sourcemods` folder and your
    Half-Life 2 install by itself, and installs the `hl2ap` mod.
 4. Restart Steam. **Half-Life 2 Archipelago** appears in your library.
-5. On Linux only: in that entry's Properties > Compatibility, force a Proton
-   version. Steam does not carry Half-Life 2's setting over to a sourcemod, and
-   without it the launch fails with `Cannot read properties of null (reading
-   'display_name')`. If the entry is ever removed and reinstalled, set it again.
+5. On Linux only: **both Steam entries must use the same Proton version.** Open
+   Properties > Compatibility, force a Proton version, and pick the same one for
+   each of:
+   - **Half-Life 2**
+   - **Half-Life 2 Archipelago**
+
+   Steam does not carry Half-Life 2's setting over to the mod. With none set on
+   the mod's entry, the launch fails with `Cannot read properties of null
+   (reading 'display_name')`. If you change the version on one entry, change it
+   on the other. If the mod's entry is ever removed and reinstalled, set it again.
 
 Run `/install` again after updating the apworld: the mod and the apworld have to
 come from the same build.
@@ -185,8 +192,9 @@ is sent.
 **Half-Life 2 Archipelago is not in the Steam library.** Restart Steam after
 `/install`. Steam only reads sourcemods when it starts.
 
-**On Linux, the game will not launch from Steam.** Set the entry's
-Properties > Compatibility to a Proton version (see Installing).
+**On Linux, the game will not launch from Steam.** Check Properties >
+Compatibility on both Half-Life 2 and Half-Life 2 Archipelago: each must be
+forced to a Proton version, and it must be the same one (see Installing).
 
 **The game says its checkdata.txt does not match the client's apworld.** The
 apworld that generated the seed and the installed mod are different builds.
