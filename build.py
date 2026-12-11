@@ -5,7 +5,8 @@ In order:
   2. check data      tools/gen_checkdata.py
   3. voice lines     tools/gen_voice_lines.py      (reads the HL2 install)
      hub picture     tools/gen_chapter_image.py    (from assets/ap_logo.png)
-  4. SDK patches     tools/sdk_patches.py          (from ../source-sdk-2013)
+  4. SDK patches     tools/sdk_patches.py          (syncs ../source-sdk-2013 with
+                     game/*.patch, whichever side is behind)
   5. DLLs            build/game (release) and build/game-test (scenario
                      harness), each configured with CMake on first use
   6. apworld         tools/build_apworld.py        (bundles build/game's DLLs)

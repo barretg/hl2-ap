@@ -123,9 +123,11 @@ plus our own per-campaign switching.
       the summoned ones friendly, and `server/basecombatcharacter.cpp`
       `IRelationType` keeps them and the player's allies at peace.
 
-`tools/sdk_patches.py` regenerates both patches from the SDK checkout
-(`--check` in CI terms); its `HOOK_FILES` list decides which patch a changed
-file belongs to.
+`tools/sdk_patches.py` (a step of `build.py`) keeps the SDK checkout and both
+patches in step: pulled patches are applied to the checkout, hooks edited in
+the checkout are written to the patches, and if both changed it stops without
+touching either. Its `HOOK_FILES` list decides which patch a changed file
+belongs to.
 
 ## The client
 

@@ -20,6 +20,7 @@ SUBSETS = {
     "test_campaign_data.py": "data",
     "test_ids.py": "ids",
     "test_build_apworld.py": "package",
+    "test_sdk_patches.py": "package",
     "test_logic_data.py": "data",
     "test_game_names.py": "data",
 }
