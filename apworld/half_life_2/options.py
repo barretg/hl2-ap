@@ -163,6 +163,9 @@ class WeaponsPerLevel(Choice):
     """
 
     display_name = "Weapons Per Level"
+    # TODO: once there are more locations, let progressive combine with
+    # per-chapter weapons. A second copy of four guns in all 14 chapters is 56
+    # more items, too many for the checks there are now.
     option_off = 0
     option_on = 1
     option_progressive = 2
