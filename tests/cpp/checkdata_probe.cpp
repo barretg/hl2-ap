@@ -63,6 +63,8 @@ int main(int argc, char** argv) {
     } else if (query == "progressive_weapon") {
         const std::string item = data.ProgressiveWeapon(a);
         std::printf("%s|%d\n", item.c_str(), data.Stages(item));
+    } else if (query == "alt_fire") {
+        std::printf("%s\n", data.AltFireItem(a).c_str());
     } else if (query == "kit") {
         std::printf("%d\n", data.IsKit(a, b) ? 1 : 0);
     } else if (query == "upgrade") {

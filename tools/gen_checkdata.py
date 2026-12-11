@@ -52,8 +52,11 @@ HEADER = """\
 #                                          (classname empty for a non-weapon). Where
 #                                          the classname's K record names another
 #                                          item, this one replaces it when
-#                                          progressive_weapons is on: the first copy
-#                                          is the gun, the last its alt fire
+#                                          progressive_weapons is on without
+#                                          weapons_per_level: the first copy is the
+#                                          gun, the last its alt fire
+#   A|<classname>|<item name>        a gun's alt fire when progressive_weapons and
+#                                    weapons_per_level are both on
 #   H|<chapter key>|<vehiclescript>|<item name>   the key a chapter's vehicle needs
 #   J|<vehiclescript>|<item name>    the one key every chapter's such vehicle needs
 #                                    when vehicle_keys_per_level is off
@@ -121,6 +124,9 @@ def render(data: dict) -> str:
         elif group == "chapter_weapon":
             for classname in item["classnames"]:
                 lines.append(f"W|{item['chapter']}|{classname}|{item['name']}")
+        elif group == "alt_fire":
+            for classname in item["classnames"]:
+                lines.append(f"A|{classname}|{item['name']}")
         elif group == "vehicle_upgrade":
             lines.append(f"U|{item['name']}|{','.join(item['maps'])}")
     return "\n".join(lines) + "\n"

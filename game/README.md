@@ -115,8 +115,8 @@ plus our own per-campaign switching.
       super mode need 4).
     - `server/hl2/hl2_player.cpp` `StartSprinting`, `FlashlightTurnOn`: aux
       power needs the HEV Suit item, the flashlight the Flashlight item.
-      `ItemPostFrame`: secondary fire is hidden from a progressive gun whose
-      second item has not arrived.
+      `ItemPostFrame`: secondary fire is hidden from a gun whose alt fire has
+      not arrived under `progressive_weapons`.
     - `server/hl2/weapon_crowbar.h` `SecondaryAttack` -> Melee Throw.
     - Bugbait Summon (`src/ap_antlions.cpp`): `server/hl2/weapon_bugbait.cpp`
       `SecondaryAttack` summons, `server/hl2/npc_antlion.cpp` `IsAllied` makes

@@ -107,6 +107,9 @@ public:
     // Under `progressive_weapons`: the item in place of a gun's own, whose
     // last stage is its alt fire. Empty for a weapon that keeps its item.
     std::string ProgressiveWeapon(const std::string& classname) const;
+    // The same with `weapons_per_level` on too: the item that is only the
+    // gun's alt fire, in every chapter. Empty for a weapon without one.
+    std::string AltFireItem(const std::string& classname) const;
     // Maps that enable a vehicle upgrade (the Airboat Gun).
     const std::vector<std::string>* UpgradeMaps(const std::string& item) const;
     // Whether an entity of this targetname on this map is a cold-load kit
@@ -125,6 +128,7 @@ private:
     std::map<std::string, int> stages_;
     // classname -> the item with stages that names it.
     std::map<std::string, std::string> staged_;
+    std::map<std::string, std::string> alt_fires_;
     std::map<std::string, VehicleKey> keys_;
     std::map<std::string, std::string> vehicle_keys_;
     // classname -> chapter key -> item.

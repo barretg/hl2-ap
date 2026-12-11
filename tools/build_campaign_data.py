@@ -829,8 +829,9 @@ def add_chapter_weapons(campaign: Campaign, chapters: list[dict], items: list[di
 
 
 def add_progressive_weapons(campaign: Campaign, items: list[dict], add_item) -> None:
-    """The item that stands for a gun with a secondary fire under
-    `weapons_per_level: progressive`: one copy is the gun, two its alt fire."""
+    """What `progressive_weapons` adds for each gun with a secondary fire: the
+    item in place of its own, one copy the gun and two its alt fire, and the
+    alt fire alone for `weapons_per_level`, whose guns are items per chapter."""
     weapons = {i["name"]: i for i in items if i["group"] == "weapon"}
     for weapon in campaign.alt_fire_weapons:
         name = campaign.display(weapon)
@@ -839,6 +840,11 @@ def add_progressive_weapons(campaign: Campaign, items: list[dict], add_item) -> 
         add_item(campaign.progressive_weapon_name.format(weapon=name),
                  weapons[name]["classification"], "progressive_weapon", weapon=name,
                  classnames=weapons[name]["classnames"], count=ALT_FIRE_STAGES)
+    for weapon in campaign.alt_fire_weapons:
+        name = campaign.display(weapon)
+        # No gate ever needs one.
+        add_item(campaign.alt_fire_name.format(weapon=name), "useful", "alt_fire", weapon=name,
+                 classnames=weapons[name]["classnames"])
 
 
 def kit_names(data: MapData) -> list[str]:

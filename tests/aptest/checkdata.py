@@ -61,6 +61,8 @@ class CheckData:
     vehicle_keys: dict[str, str] = field(default_factory=dict)
     # (chapter key, classname) -> that chapter's weapon item.
     chapter_weapons: dict[tuple[str, str], str] = field(default_factory=dict)
+    # Classname -> its gun's alt fire item when weapons are per chapter.
+    alt_fires: dict[str, str] = field(default_factory=dict)
     # Vehicle upgrade item -> the maps that enable it.
     upgrades: dict[str, list[str]] = field(default_factory=dict)
     hub: str = ""
@@ -121,6 +123,8 @@ def parse(path: Path) -> CheckData:
             data.vehicle_keys[f[1]] = f[2]
         elif kind == "W":
             data.chapter_weapons[(f[1], f[2])] = f[3]
+        elif kind == "A":
+            data.alt_fires[f[1]] = f[2]
         elif kind == "U":
             data.upgrades[f[1]] = f[2].split(",")
         elif kind == "B":

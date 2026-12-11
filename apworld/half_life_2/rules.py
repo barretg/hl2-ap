@@ -20,9 +20,10 @@ A gate sits on a chapter's entrance, on walking on into one of its later maps,
 on the chapter's completion, on one source of a "First ..." check, or on one
 other check past a mid-map obstacle. This
 module only turns them into callables, naming each item as this seed has it
-(`item_for`): a chapter's own weapon or a gun's progressive item under
-`weapons_per_level`, the vehicle's one key unless `vehicle_keys_per_level`.
-A progressive gun counts from its first copy: no gate needs an alt fire.
+(`item_for`): a chapter's own weapon under `weapons_per_level`, else a gun's
+progressive item under `progressive_weapons`, and the vehicle's one key unless
+`vehicle_keys_per_level`. A progressive gun counts from its first copy: no gate
+needs an alt fire.
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ from .items import (
     progressive_weapon_for,
     universal_key_for,
 )
-from .options import LogicDifficulty, WeaponsPerLevel
+from .options import LogicDifficulty
 
 if TYPE_CHECKING:
     from . import HalfLife2World
@@ -52,10 +53,9 @@ def item_for(world: "HalfLife2World", name: str, chapter: str) -> str | None:
     when that chapter has none (a weapon it never holds per level)."""
     if not world.options.vehicle_keys_per_level and name in universal_key_for:
         return universal_key_for[name]
-    weapons = world.options.weapons_per_level.value
-    if weapons == WeaponsPerLevel.option_on and name in per_level_weapons:
+    if world.options.weapons_per_level and name in per_level_weapons:
         return chapter_weapon_item.get((chapter, name))
-    if weapons == WeaponsPerLevel.option_progressive:
+    if world.options.progressive_weapons:
         return progressive_weapon_for.get(name, name)
     return name
 

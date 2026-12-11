@@ -60,6 +60,7 @@ from .options import (
     MegaBotSwarmTrapWeight,
     MeleeThrow,
     MissionsRequired,
+    ProgressiveWeapons,
     RandomizeAuxPower,
     ShuffleFlashlight,
     ShuffleHevSuit,
@@ -107,7 +108,7 @@ class HalfLife2Web(WebWorld):
     option_groups = [
         OptionGroup("Goal and Logic", [MissionsRequired, LogicDifficulty]),
         OptionGroup("Locations", [Chargesanity]),
-        OptionGroup("Items", [VehicleKeysPerLevel, WeaponsPerLevel]),
+        OptionGroup("Items", [VehicleKeysPerLevel, WeaponsPerLevel, ProgressiveWeapons]),
         OptionGroup("Equipment", [ShuffleHevSuit, AllowAuxWithoutHev, ShuffleFlashlight,
                                   RandomizeAuxPower, StartingAuxPower]),
         OptionGroup("Gameplay", [MeleeThrow, BugbaitSummon]),
@@ -181,10 +182,9 @@ class HalfLife2World(World):
         if "vehicle_keys_per_level" not in slot_data:
             self.options.vehicle_keys_per_level.value = 1
         if "weapons_per_level" not in slot_data:
-            self.options.weapons_per_level.value = WeaponsPerLevel.option_off
-        # Sent as two flags, the first of them older than progressive weapons.
-        if slot_data.get("progressive_weapons"):
-            self.options.weapons_per_level.value = WeaponsPerLevel.option_progressive
+            self.options.weapons_per_level.value = 0
+        if "progressive_weapons" not in slot_data:
+            self.options.progressive_weapons.value = 0
 
     @property
     def included_chapters(self) -> list[dict[str, Any]]:
@@ -201,9 +201,8 @@ class HalfLife2World(World):
             self.campaigns = list(passthrough.get("campaigns", self.campaigns))
 
         self.excluded_chapters = {c["key"] for c in CHAPTERS if campaign_of(c) not in self.campaigns}
-        weapons = self.options.weapons_per_level.value
-        per_level_weapons = weapons == WeaponsPerLevel.option_on
-        progressive_weapons = weapons == WeaponsPerLevel.option_progressive
+        per_level_weapons = bool(self.options.weapons_per_level)
+        progressive_weapons = bool(self.options.progressive_weapons)
         if per_level_weapons and not self.options.chargesanity and not passthrough:
             # Every chapter's item for every weapon outnumbers the checks
             # left without the chargers.
@@ -240,13 +239,15 @@ class HalfLife2World(World):
                     if getattr(self.options, option))
         if self.aux_power_in_pool():
             pool.add(AUX_POWER)
+        # Per chapter, a gun has no one item to take a second copy of.
+        alt_fire_group = "alt_fire" if per_level_weapons else "progressive_weapon"
         for entry in ITEMS:
             group = entry.get("group")
             if group == "chapter" and entry["chapter"] in included:
                 pool.add(entry["name"])
             elif group == "chapter_weapon" and per_level_weapons and entry["chapter"] in included:
                 pool.add(entry["name"])
-            elif (group == "progressive_weapon" and progressive_weapons
+            elif (group == alt_fire_group and progressive_weapons
                   and campaign_of(entry) in self.campaigns):
                 pool.add(entry["name"])
             elif group == "vehicle_key" and entry.get("chapter") in included:
@@ -356,10 +357,8 @@ class HalfLife2World(World):
             "melee_throw": bool(self.options.melee_throw),
             "bugbait_summon": bool(self.options.bugbait_summon),
             "vehicle_keys_per_level": bool(self.options.vehicle_keys_per_level),
-            "weapons_per_level":
-                self.options.weapons_per_level.value == WeaponsPerLevel.option_on,
-            "progressive_weapons":
-                self.options.weapons_per_level.value == WeaponsPerLevel.option_progressive,
+            "weapons_per_level": bool(self.options.weapons_per_level),
+            "progressive_weapons": bool(self.options.progressive_weapons),
             "butterfingers_reissue": bool(self.options.butterfingers_reissue),
             "randomize_aux_power": bool(self.options.randomize_aux_power),
             "starting_aux_power": self.options.starting_aux_power.value,

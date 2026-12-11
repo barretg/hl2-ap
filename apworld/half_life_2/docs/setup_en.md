@@ -146,11 +146,15 @@ else. Every chapter has an item for every weapon. The crowbar and the gravity
 gun stay one item. It needs `chargesanity`, as without the chargers there are
 too few checks for all those items.
 
-With `weapons_per_level: progressive`, the SMG, Pulse Rifle, Shotgun and
-Crossbow come as two items each. The first Progressive SMG gives you the SMG
+With `progressive_weapons`, the SMG, Pulse Rifle, Shotgun and Crossbow come as
+two items each. The first Progressive SMG gives you the SMG
 without its grenade launcher, and the second unlocks it; likewise the Pulse
 Rifle's energy ball, the Shotgun's double blast and the Crossbow's zoom. Every
-other weapon stays one item, and logic never expects an alt fire.
+other weapon is unaffected, and logic never expects an alt fire.
+
+With both on, the guns stay one item per chapter, and each of the four has one
+alt fire item besides. SMG Alt Fire unlocks the grenade launcher in every
+chapter, but you still need that chapter's SMG to hold the gun.
 
 The gravity gun comes as four Progressive Gravity Guns: hold and drop, then
 punts, then the Citadel's supercharge (organics refused), then the full super
@@ -175,7 +179,8 @@ server.
 | `logic_difficulty` | strict | strict: a chapter is only expected once you own what makes it reasonable. Loose: only what a chapter cannot be crossed without |
 | `chargesanity` | on | every health charger and suit charger is a check |
 | `vehicle_keys_per_level` | off | each chapter that drives the airboat or the buggy has its own keys, instead of one Airboat Keys and one Buggy Keys |
-| `weapons_per_level` | off | on: each weapon has an item per chapter, held only in that chapter, instead of one item for everywhere. Progressive: each gun with an alt fire is two items, the gun and then its alt fire |
+| `weapons_per_level` | off | each weapon has an item per chapter, held only in that chapter, instead of one item for everywhere |
+| `progressive_weapons` | off | the SMG, Pulse Rifle, Shotgun and Crossbow are two items each, the gun and then its alt fire. With `weapons_per_level`, the guns stay per chapter and each alt fire is one item for everywhere |
 | `shuffle_hev_suit` | off | no armour and no aux power until the HEV Suit arrives |
 | `shuffle_flashlight` | off | the flashlight key does nothing until the Flashlight arrives |
 | `randomize_aux_power` | off | four Progressive Aux Power items; each lets the aux meter fill another quarter |

@@ -161,10 +161,27 @@ bool AlwaysHeld(const std::string& classname) {
     return false;
 }
 
-// The item in place of a gun's own in this seed, or empty.
+// The item in place of a gun's own in this seed, or empty. Per-level weapons
+// come first: theirs are never replaced.
 std::string ProgressiveItem(const std::string& classname) {
-    return State().OptionBool("progressive_weapons", false) ? Data().ProgressiveWeapon(classname)
-                                                            : std::string();
+    return State().OptionBool("progressive_weapons", false) && !PerLevelWeapon(classname)
+               ? Data().ProgressiveWeapon(classname)
+               : std::string();
+}
+
+// What a gun's secondary fire still waits for, or empty when it works.
+std::string AltFireRefusal(const std::string& classname) {
+    if (!State().OptionBool("progressive_weapons", false) || AlwaysHeld(classname)) {
+        return std::string();
+    }
+    if (PerLevelWeapon(classname)) {
+        const std::string item = Data().AltFireItem(classname);
+        return item.empty() || Holds(item) ? std::string() : item + " not received yet.";
+    }
+    const std::string item = ProgressiveItem(classname);
+    return item.empty() || State().Count(item) >= Data().Stages(item)
+               ? std::string()
+               : "Alt fire needs another " + item + ".";
 }
 
 bool ClassnameHeld(const std::string& classname) {
@@ -1403,15 +1420,15 @@ void BlockAltFire(CBasePlayer* player) {
         return;
     }
     const std::string classname = weapon->GetClassname();
-    const std::string item = ProgressiveItem(classname);
-    if (item.empty() || AlwaysHeld(classname) || State().Count(item) >= Data().Stages(item)) {
+    const std::string refusal = AltFireRefusal(classname);
+    if (refusal.empty()) {
         return;
     }
 
     player->m_nButtons &= ~IN_ATTACK2;
     player->m_afButtonPressed &= ~IN_ATTACK2;
     if (Debounced("alt_fire:" + classname)) {
-        Notify("Alt fire needs another " + item + ".");
+        Notify(refusal);
     }
 }
 

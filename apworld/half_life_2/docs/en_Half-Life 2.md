@@ -17,9 +17,11 @@ Weapons are locked too. Every weapon but the crowbar has to be received before
 you can pick one up: walking over a shotgun you have not been sent leaves it
 where it is. The check for finding it still fires. With `weapons_per_level`
 on, each chapter has its own item for each weapon (Highway 17 SMG), and a
-weapon is only in your hands in chapters whose item for it has arrived. Set to
-`progressive`, the SMG, Pulse Rifle, Shotgun and Crossbow are two items each:
-the first gives the gun, the second unlocks its alt fire.
+weapon is only in your hands in chapters whose item for it has arrived. With
+`progressive_weapons` on, the SMG, Pulse Rifle, Shotgun and Crossbow are two
+items each: the first gives the gun, the second unlocks its alt fire. With both
+on, the guns are per chapter and each has one alt fire item (SMG Alt Fire) that
+works in every chapter.
 
 Dark Energy has no unlock item. It opens once you have finished a configurable
 number of other chapters.
@@ -27,8 +29,8 @@ number of other chapters.
 ## What items and locations get shuffled?
 
 **Items:** one unlock per chapter, one per weapon (or one per weapon per
-chapter with `weapons_per_level`, or two Progressive items per gun with an alt
-fire), the gravity gun as four Progressive Gravity
+chapter with `weapons_per_level`), the alt fires of four guns with
+`progressive_weapons`, the gravity gun as four Progressive Gravity
 Guns, Airboat Keys and Buggy Keys (or keys for each chapter that drives one
 with `vehicle_keys_per_level`), the Airboat and Buggy Guns, optionally the HEV suit, the
 flashlight, Progressive Aux Power and an added melee throw (very fun, highly recommend), 

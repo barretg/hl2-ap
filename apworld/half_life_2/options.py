@@ -147,32 +147,40 @@ class VehicleKeysPerLevel(Toggle):
     display_name = "Vehicle Keys Per Level"
 
 
-class WeaponsPerLevel(Choice):
-    """How the weapons are split into items.
+class WeaponsPerLevel(Toggle):
+    """Split the weapons by chapter.
 
-    off: one item per weapon, which lets you hold it everywhere.
-    on: a weapon is held only in chapters whose own item for it has arrived
-    (Highway 17 SMG, Follow Freeman! RPG). Every chapter has an item for every
-    weapon. Needs Chargesanity: without the chargers there are too few checks.
-    progressive: as off, but each gun with an alt fire comes as two items. The
-    first Progressive SMG is the SMG without its grenade launcher, the second
-    adds it. The same goes for the Pulse Rifle's energy ball, the Shotgun's
-    double blast and the Crossbow's zoom. Logic never expects an alt fire.
+    When off, a weapon's item lets you hold it everywhere. When on, a weapon
+    is held only in chapters whose own item for it has arrived (Highway 17
+    SMG, Follow Freeman! RPG). Every chapter has an item for every weapon.
+    The Crowbar and the Progressive Gravity Gun stay one item. Needs
+    Chargesanity: without the chargers there are too few checks.
 
-    The Crowbar and the Progressive Gravity Gun are the same in all three.
+    Can be combined with Progressive Weapons, which then adds one alt fire
+    item per gun that works in every chapter.
     """
 
     display_name = "Weapons Per Level"
-    # TODO: once there are more locations, let progressive combine with
-    # per-chapter weapons. A second copy of four guns in all 14 chapters is 56
-    # more items, too many for the checks there are now.
-    option_off = 0
-    option_on = 1
-    option_progressive = 2
-    # It was a toggle.
-    alias_false = 0
-    alias_true = 1
-    default = 0
+
+
+class ProgressiveWeapons(Toggle):
+    """Make the alt fire of the SMG (grenade), Pulse Rifle (energy ball),
+    Shotgun (double blast) and Crossbow (zoom) something you have to receive.
+    Until then their secondary fire does nothing.
+
+    With Weapons Per Level off, each of these guns comes as two items: the
+    first Progressive SMG is the SMG without its grenade launcher, the second
+    unlocks the launcher.
+
+    With Weapons Per Level on, the guns are still one item per chapter
+    (Highway 17 SMG), and each gun has one global alt fire item besides: SMG
+    Alt Fire unlocks the grenade launcher in every chapter, but does not give
+    you the SMG itself.
+
+    Every other weapon is unaffected. Logic never expects an alt fire.
+    """
+
+    display_name = "Progressive Weapons"
 
 
 class DeathLinkAmnesty(Range):
@@ -271,6 +279,7 @@ class HalfLife2Options(PerGameCommonOptions):
     bugbait_summon: BugbaitSummon
     vehicle_keys_per_level: VehicleKeysPerLevel
     weapons_per_level: WeaponsPerLevel
+    progressive_weapons: ProgressiveWeapons
     trap_percentage: TrapPercentage
     butterfingers_reissue: ButterfingersReissue
     mega_bot_swarm_trap_weight: MegaBotSwarmTrapWeight

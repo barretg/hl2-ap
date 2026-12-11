@@ -92,6 +92,8 @@ bool CheckData::Load(const std::string& path) {
             if (f.size() >= 4 && !f[3].empty()) {
                 parsed.staged_[f[3]] = f[1];
             }
+        } else if (kind == "A" && f.size() >= 3) {
+            parsed.alt_fires_[f[1]] = f[2];
         } else if (kind == "H" && f.size() >= 4) {
             parsed.keys_[f[1]] = VehicleKey{f[2], f[3]};
         } else if (kind == "J" && f.size() >= 3) {
@@ -260,6 +262,11 @@ std::string CheckData::ProgressiveWeapon(const std::string& classname) const {
     const auto it = staged_.find(classname);
     // The gravity gun's only item has stages too; it replaces nothing.
     return it == staged_.end() || it->second == GateOf(classname) ? std::string() : it->second;
+}
+
+std::string CheckData::AltFireItem(const std::string& classname) const {
+    const auto it = alt_fires_.find(classname);
+    return it == alt_fires_.end() ? std::string() : it->second;
 }
 
 const std::vector<std::string>* CheckData::UpgradeMaps(const std::string& item) const {

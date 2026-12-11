@@ -23,8 +23,11 @@
 #                                          (classname empty for a non-weapon). Where
 #                                          the classname's K record names another
 #                                          item, this one replaces it when
-#                                          progressive_weapons is on: the first copy
-#                                          is the gun, the last its alt fire
+#                                          progressive_weapons is on without
+#                                          weapons_per_level: the first copy is the
+#                                          gun, the last its alt fire
+#   A|<classname>|<item name>        a gun's alt fire when progressive_weapons and
+#                                    weapons_per_level are both on
 #   H|<chapter key>|<vehiclescript>|<item name>   the key a chapter's vehicle needs
 #   J|<vehiclescript>|<item name>    the one key every chapter's such vehicle needs
 #                                    when vehicle_keys_per_level is off
@@ -36,7 +39,7 @@
 # A charger's position is its rounded origin. The game matches the unit a
 # player used by nearest same-class entity within a radius, never by rounding.
 V|1
-D|f2e2244e2644
+D|7d0c0a931d90
 B|alpha_hub
 N|hl2|hl2|Half-Life 2|d3_breen_01
 C|0|d1_trainstation_01|1|Point Insertion|d1_trainstation_01,d1_trainstation_02,d1_trainstation_03,d1_trainstation_04|0|hl2|forward_exit|d1_trainstation_04>d1_trainstation_05
@@ -488,4 +491,8 @@ P|Progressive SMG|2|weapon_smg1
 P|Progressive Pulse Rifle|2|weapon_ar2
 P|Progressive Shotgun|2|weapon_shotgun
 P|Progressive Crossbow|2|weapon_crossbow
+A|weapon_smg1|SMG Alt Fire
+A|weapon_ar2|Pulse Rifle Alt Fire
+A|weapon_shotgun|Shotgun Alt Fire
+A|weapon_crossbow|Crossbow Alt Fire
 P|Progressive Aux Power|4|

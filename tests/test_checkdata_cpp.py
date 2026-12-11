@@ -119,6 +119,12 @@ def test_progressive_weapon_records(probe: Path) -> None:
     # No alt fire, not a gun, and the one weapon whose only item has stages.
     for classname in ("weapon_pistol", "weapon_frag", "weapon_physcannon"):
         assert ask(probe, "progressive_weapon", classname) == ["|0"]
+        assert ask(probe, "alt_fire", classname) == [""]
+    alt_fires = {i["classnames"][0]: i["name"] for i in CAMPAIGN["items"]
+                 if i["group"] == "alt_fire"}
+    assert set(alt_fires) == set(guns)
+    for classname, name in alt_fires.items():
+        assert ask(probe, "alt_fire", classname) == [name]
 
 
 def test_cold_load_kits(probe: Path) -> None:

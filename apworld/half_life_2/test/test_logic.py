@@ -5,7 +5,6 @@ from Options import OptionError
 
 from ..data import AUX_POWER, CHAPTERS_BY_KEY
 from ..items import filler_items, trap_items, unlock_item_for_chapter
-from ..options import WeaponsPerLevel
 from ..rules import gate_rule
 from . import HalfLife2TestBase
 
@@ -361,7 +360,7 @@ class TestWeaponsPerLevelLoose(HalfLife2TestBase):
 
 
 class TestProgressiveWeapons(HalfLife2TestBase):
-    options = {"weapons_per_level": "progressive"}
+    options = {"progressive_weapons": True}
     GUNS = ("SMG", "Pulse Rifle", "Shotgun", "Crossbow")
 
     def test_pool(self) -> None:
@@ -386,7 +385,7 @@ class TestProgressiveWeapons(HalfLife2TestBase):
 
 class TestProgressiveWeaponsNoChargers(HalfLife2TestBase):
     """The fewest checks: the extra copies still fit."""
-    options = {"weapons_per_level": "progressive", "chargesanity": False,
+    options = {"progressive_weapons": True, "chargesanity": False,
                "vehicle_keys_per_level": True, "shuffle_hev_suit": True,
                "shuffle_flashlight": True, "melee_throw": True, "randomize_aux_power": True}
 
@@ -396,17 +395,35 @@ class TestProgressiveWeaponsNoChargers(HalfLife2TestBase):
         self.assertEqual(len(unfilled), len(pool))
 
 
-class TestWeaponsPerLevelWasAToggle(HalfLife2TestBase):
-    """YAMLs and slot data from when it was one."""
+class TestProgressivePerLevelWeapons(HalfLife2TestBase):
+    """Guns per chapter, one alt fire item each for every chapter."""
+    options = {"progressive_weapons": True, "weapons_per_level": True}
+    GUNS = TestProgressiveWeapons.GUNS
 
-    def test_old_values(self) -> None:
-        for old, mode in ((False, "off"), (True, "on"), ("false", "off"), ("true", "on")):
-            self.assertEqual(WeaponsPerLevel.from_any(old).current_key, mode)
+    def test_pool(self) -> None:
+        names = [i.name for i in self.multiworld.itempool]
+        for gun in self.GUNS:
+            self.assertEqual(names.count(f"{gun} Alt Fire"), 1)
+            self.assertEqual(names.count(f"Highway 17 {gun}"), 1)
+            self.assertNotIn(f"Progressive {gun}", names)
+            self.assertNotIn(gun, names)
+        self.assertEqual(sum(name.endswith(" Alt Fire") for name in names), len(self.GUNS))
+
+    def test_logic_never_needs_an_alt_fire(self) -> None:
+        everything_but(self, *(f"{gun} Alt Fire" for gun in self.GUNS))
+        for location in self.multiworld.get_locations(self.player):
+            self.assertTrue(location.can_reach(self.multiworld.state), location.name)
+
+    def test_slot_data(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        self.assertIs(slot_data["progressive_weapons"], True)
+        self.assertIs(slot_data["weapons_per_level"], True)
 
 
 class TestEverythingPerLevel(HalfLife2TestBase):
     """The biggest pool."""
-    options = {"weapons_per_level": True, "vehicle_keys_per_level": True,
+    options = {"weapons_per_level": True, "progressive_weapons": True,
+               "vehicle_keys_per_level": True,
                "shuffle_hev_suit": True, "shuffle_flashlight": True,
                "melee_throw": True, "randomize_aux_power": True}
 
@@ -564,11 +581,17 @@ class TestTrackerRegen(HalfLife2TestBase):
 
 
 class TestTrackerRegenProgressive(TestTrackerRegen):
-    options = {"weapons_per_level": "progressive"}
+    options = {"progressive_weapons": True}
 
     def test_seed_options_win(self) -> None:
         tracker = self.regen()
-        self.assertEqual(tracker.options.weapons_per_level.current_key, "progressive")
+        self.assertTrue(tracker.options.progressive_weapons)
+        self.assertFalse(tracker.options.weapons_per_level)
         names = [i.name for i in tracker.multiworld.itempool]
         self.assertEqual(names.count("Progressive SMG"), 2)
         self.assertNotIn("SMG", names)
+
+
+class TestTrackerRegenProgressivePerLevel(TestTrackerRegen):
+    options = {"logic_difficulty": "loose", "shuffle_hev_suit": True, "melee_throw": True,
+               "weapons_per_level": True, "progressive_weapons": True}

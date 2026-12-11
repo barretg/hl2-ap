@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "f2e2244e2644",
+ "data_version": "7d0c0a931d90",
  "hub_map": "alpha_hub",
  "campaigns": [
   {
@@ -2878,6 +2878,50 @@
     "weapon_crossbow"
    ],
    "count": 2
+  },
+  {
+   "id": 8820181,
+   "name": "SMG Alt Fire",
+   "classification": "useful",
+   "group": "alt_fire",
+   "campaign": "hl2",
+   "weapon": "SMG",
+   "classnames": [
+    "weapon_smg1"
+   ]
+  },
+  {
+   "id": 8820182,
+   "name": "Pulse Rifle Alt Fire",
+   "classification": "useful",
+   "group": "alt_fire",
+   "campaign": "hl2",
+   "weapon": "Pulse Rifle",
+   "classnames": [
+    "weapon_ar2"
+   ]
+  },
+  {
+   "id": 8820183,
+   "name": "Shotgun Alt Fire",
+   "classification": "useful",
+   "group": "alt_fire",
+   "campaign": "hl2",
+   "weapon": "Shotgun",
+   "classnames": [
+    "weapon_shotgun"
+   ]
+  },
+  {
+   "id": 8820184,
+   "name": "Crossbow Alt Fire",
+   "classification": "useful",
+   "group": "alt_fire",
+   "campaign": "hl2",
+   "weapon": "Crossbow",
+   "classnames": [
+    "weapon_crossbow"
+   ]
   },
   {
    "id": 8820030,

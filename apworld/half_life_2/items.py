@@ -40,11 +40,14 @@ chapter_weapon_item: dict[tuple[str, str], str] = {
 }
 per_level_weapons: frozenset[str] = frozenset(weapon for _, weapon in chapter_weapon_item)
 
-# `weapons_per_level: progressive`: weapon item -> the item in its place, its
-# first copy the gun and its second the alt fire.
+# `progressive_weapons` without `weapons_per_level`: weapon item -> the item in
+# its place, its first copy the gun and its second the alt fire.
 progressive_weapon_for: dict[str, str] = {
     e["weapon"]: e["name"] for e in ITEMS if e.get("group") == "progressive_weapon"
 }
+
+# `progressive_weapons` with `weapons_per_level`: a gun's one alt fire item.
+alt_fire_items: list[str] = [e["name"] for e in ITEMS if e.get("group") == "alt_fire"]
 
 # Without `vehicle_keys_per_level`: a chapter's key -> the vehicle's one key.
 universal_key_for: dict[str, str] = {
@@ -63,6 +66,7 @@ unlock_item_for_chapter: dict[str, str] = {
 item_name_groups: dict[str, set[str]] = {
     "Weapons": (set(weapon_items) | set(chapter_weapon_items)
                 | set(progressive_weapon_for.values())),
+    "Alt Fires": set(alt_fire_items),
     "Chapter Unlocks": set(unlock_item_for_chapter.values()),
     "Equipment": set(equipment_items),
     "Vehicle Keys": set(vehicle_key_items),

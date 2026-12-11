@@ -123,8 +123,8 @@ void BuggyGunPulled();
 void MeleeThrowRefused();
 
 // hl2/hl2_player.cpp ItemPostFrame, before the weapon reads the buttons. Under
-// `progressive_weapons` a gun whose second item has not arrived never sees
-// secondary fire.
+// `progressive_weapons` a gun never sees secondary fire until its second item,
+// or its alt fire item when weapons are per chapter, has arrived.
 void BlockAltFire(CBasePlayer* player);
 
 // hl2/weapon_physcannon.cpp. Stages held of Progressive Gravity Gun (4 when
